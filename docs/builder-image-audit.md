@@ -5,6 +5,10 @@ Audit date 24 November 2026. The tested project SDK was Tarantool Wasm
 and wkg 0.16.1. The tests exercise the builder's JSON input, bindings,
 dependency acquisition, component output and native host tooling.
 
+The Python builder has since moved to componentize-py 0.26.0 with embedded
+CPython 3.15.2. The JavaScript builder now uses Jco 1.44.0 and ComponentizeJS
+0.25.1. The measurements below describe the original audit.
+
 ## Toolchain coverage
 
 | Language | Installed development tools | Functional checks |

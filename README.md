@@ -22,6 +22,14 @@ The exported constructor `wasm.New` registers it as a tt module.
 - `filecheck.go` checks the package's `.wasm` files. It accepts components,
   warns on core modules and rejects files with an invalid Wasm header.
 
+## Runtime and SDK versions
+
+The component templates and builder images target
+[Tarantool Wasm 0.2.0](https://github.com/tarantool/tarantool-wasm-rs/releases/tag/v0.2.0).
+See the [changelog](CHANGELOG.md) for changes in this release.
+
+Run `go test ./...` to test the module with the published tt SDK.
+
 ## Develop with a local tt checkout
 
 Keep this repository beside a `tt` checkout. Use a distribution manifest in
