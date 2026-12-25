@@ -8,7 +8,7 @@ import socket
 import sys
 
 from twr_python_sdk import tarantool as box
-from wit_world import exports
+from wit.exports.wasi.cli_v0_2 import run
 
 
 class Router:
@@ -109,7 +109,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         box.log.write(box.LogLevel.INFO, 'notes: ' + format % args)
 
 
-class Run(exports.Run):
+@run.guest
+class Run:
     """The server: wasm.run runs it on a thread of its own."""
 
     def run(self) -> None:

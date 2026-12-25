@@ -329,11 +329,11 @@ func newRockCmd(services sdk.Services) *cobra.Command {
 			"With --from, pack the one local build of the module as the rock of --arch " +
 			"(default this host's) and keep the rocks already in --out: run it once for " +
 			"the build of each platform.",
-		Example: `# The rocks of 0.1.0, for the assets of the release on GitHub.
+		Example: `# The rocks of 0.2.0, for the assets of the release on GitHub.
   $ tt wasm rock --out dist/rocks
-  $ gh release upload v0.1.0 dist/rocks/*
+  $ gh release upload v0.2.0 dist/rocks/*
   $ tt wasm prepare --rock-server \
-      https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.1.0/
+      https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.2.0/
 
   # Local builds, one per platform.
   $ tt wasm rock --from target/release/libtarantool_wasm_rs.so \

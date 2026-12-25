@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	// The Python SDK 0.1.0 uses the portable implementation of msgpack.
+	// The Python SDK uses the portable implementation of msgpack.
 	msgpackURL = "https://files.pythonhosted.org/packages/61/3c/" +
 		"2206f39880d38ca7ad8ac1b28d2d5ca81632d163b2d68ef90e46409ca057/msgpack-1.0.3.tar.gz"
 	msgpackSum = "51fdc7fb93615286428ee7758cecc2f374d5ff363bdd884c7ea622a7a327a81e"
@@ -297,7 +297,7 @@ func installPackages(ctx context.Context, run executor, req Request, dest string
 	return run.command(ctx, python, "-I", "-m", "pip", "--disable-pip-version-check",
 		"--no-cache-dir", "install", targetOption, dest, "--require-hashes", "--no-deps",
 		"--only-binary=:all:", "--platform", "any", "--implementation", "py",
-		"--abi", "none", "--python-version", "3.14", "--requirement", lock)
+		"--abi", "none", "--python-version", "3.15", "--requirement", lock)
 }
 
 // lockedPackages leaves requirement syntax and hash checking to pip,

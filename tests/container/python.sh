@@ -22,11 +22,12 @@ world calc {
 }
 EOF
         cat > "$project/main.py" <<'EOF'
-import wit_world
+import wit
 from packaging.version import Version
 
 
-class WitWorld(wit_world.WitWorld):
+@wit.guest
+class WitWorld(wit.WorldExports):
     def add(self, a: int, b: int) -> int:
         return Version(f"{a + b}.0").major
 EOF
@@ -38,7 +39,7 @@ EOF
         ;;
     build)
         request bind
-        test -d "$work/bind/bindings/wit_world"
+        test -d "$work/bind/bindings/wit"
         ruff check "$project/main.py"
         ruff format --check "$project/main.py"
         python3 -m venv "$work/venv"
@@ -61,7 +62,7 @@ from main import WitWorld
 WitWorld().add(20, 22)
 EOF
         PYTHONPATH="$project:$work/bind/bindings:$cache/dependencies/site-packages" \
-            "$work/venv/bin/python" -m pdb -c "break $project/main.py:7" \
+            "$work/venv/bin/python" -m pdb -c "break $project/main.py:8" \
                 -c continue -c 'p a + b' -c quit "$work/unit/debug_calc.py" \
                 > "$work/pdb.log" 2>&1
         grep -Fx '42' "$work/pdb.log"

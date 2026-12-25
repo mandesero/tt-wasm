@@ -1,7 +1,7 @@
 # Wheels for linux/amd64 and linux/arm64 from PyPI.
-componentize-py==0.25.1 \
-    --hash=sha256:8623cd8cab8453cb0cd8bf03f3c7103420d06f2f3d360186a280a70a1ca5e89f \
-    --hash=sha256:7b6a87c520358166843af0daa86d2312d7af4cbcbbf1e598951085cf7f2991ca
+componentize-py==0.26.0 \
+    --hash=sha256:2716383b602e7300a12f778707d84a2802e48c002f9e6350c12dfb48a7713523 \
+    --hash=sha256:17e7cf34a3b8f0e557879f29b972f46e2d8a2106c44ff2f8ddb6a11798612c2a
 ruff==0.17.6 \
     --hash=sha256:aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4 \
     --hash=sha256:435241c61af5909a022f76219d3d1bf24730dc1bf0acabb5ddf4b569ab3cbb30

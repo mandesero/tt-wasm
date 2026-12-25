@@ -42,7 +42,7 @@ func TestBuildRockLayout(t *testing.T) {
 
 	path, err := BuildRock(dir, release, platform, []byte("\x7fELF module"))
 	require.NoError(t, err)
-	assert.Equal(t, filepath.Join(dir, "wasm-0.1.0-1.linux-x86_64.rock"), path)
+	assert.Equal(t, filepath.Join(dir, "wasm-0.2.0-1.linux-x86_64.rock"), path)
 
 	reader, err := zip.OpenReader(path)
 	require.NoError(t, err)
@@ -55,7 +55,7 @@ func TestBuildRockLayout(t *testing.T) {
 	}
 
 	assert.ElementsMatch(t, []string{
-		"wasm-0.1.0-1.rockspec", "rock_manifest", "lib/wasm.so",
+		"wasm-0.2.0-1.rockspec", "rock_manifest", "lib/wasm.so",
 	}, names)
 
 	// The rock installs from the registry: the native backend deploys the
@@ -74,7 +74,7 @@ func TestBuildRockLayout(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NoError(t, rocks.Install(t.Context(), RockName, client.InstallOpts{
-		Version: "0.1.0-1", Servers: nil, Deps: client.DepsNone,
+		Version: "0.2.0-1", Servers: nil, Deps: client.DepsNone,
 	}))
 
 	module, err := os.ReadFile(filepath.Join(tree, "lib", "tarantool", "wasm.so"))
@@ -102,7 +102,7 @@ func TestBuildRockIsReproducible(t *testing.T) {
 	require.NoError(t, err)
 
 	assert.Equal(t, firstData, secondData)
-	assert.True(t, strings.HasSuffix(first, "wasm-0.1.0-1.macosx-aarch64.rock"))
+	assert.True(t, strings.HasSuffix(first, "wasm-0.2.0-1.macosx-aarch64.rock"))
 }
 
 // TestRockspecEvaluates checks that go-luarocks reads the rockspec tt writes,
@@ -112,14 +112,14 @@ func TestRockspecEvaluates(t *testing.T) {
 	t.Parallel()
 
 	release := testRelease(t)
-	path := filepath.Join(t.TempDir(), "wasm-0.1.0-1.rockspec")
+	path := filepath.Join(t.TempDir(), "wasm-0.2.0-1.rockspec")
 	require.NoError(t, os.WriteFile(path, []byte(release.rockspec()), filePerm))
 
 	spec, err := rockspec.Eval(path, luarocks.RockspecConfig{})
 	require.NoError(t, err)
 
 	assert.Equal(t, RockName, spec.Package)
-	assert.Equal(t, "0.1.0-1", spec.Version)
+	assert.Equal(t, "0.2.0-1", spec.Version)
 	assert.Equal(t, release.SDKMD5, spec.Source.MD5)
 	assert.Equal(t, release.AssetURL(release.SDKAsset), spec.Source.URL)
 }
@@ -165,7 +165,7 @@ func TestIndexedRegistryServesHostRock(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, found, 1)
 
-	assert.Equal(t, "0.1.0-1", found[0].Version.Raw)
+	assert.Equal(t, "0.2.0-1", found[0].Version.Raw)
 	assert.True(t, strings.HasSuffix(found[0].URL, release.RockFileName(platform)),
 		"got %s", found[0].URL)
 }
@@ -209,7 +209,7 @@ func TestPackRocks(t *testing.T) {
 	dir := t.TempDir()
 
 	rocks, err := PackRocks(context.Background(), PackOptions{
-		Dir: dir, Version: "", Fetcher: Fetcher{CacheDir: "", Client: nil},
+		Dir: dir, Version: release.Version, Fetcher: Fetcher{CacheDir: "", Client: nil},
 		Rocks: testRocks(t).Rocks(), Progress: nil,
 	})
 	require.NoError(t, err)

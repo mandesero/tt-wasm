@@ -228,7 +228,7 @@ func TestPrepareDeclaresFromTheRockServer(t *testing.T) {
 	assert.Equal(t, "9.9.9", report.Release.Version)
 
 	assert.Equal(t, []string{
-		"wasm 0.1.0 " + DefaultRockServer,
+		"wasm 0.2.0 " + DefaultRockServer,
 		"wasm 9.9.9 https://rocks.example/",
 	}, declared)
 	assert.NoDirExists(t, filepath.Join(project, ".tarantool"))
@@ -271,14 +271,14 @@ func TestPreparePacksTheLocalBuild(t *testing.T) {
 
 	assert.Equal(t, filepath.Join(registry, report.Release.RockFileName(report.Platform)),
 		report.Rock)
-	assert.Equal(t, "wasm-0.1.0-1."+hostRockArch()+".rock", filepath.Base(report.Rock))
+	assert.Equal(t, "wasm-0.2.0-1."+hostRockArch()+".rock", filepath.Base(report.Rock))
 	assert.FileExists(t, filepath.Join(registry, registryManifestName))
 	// The registry of the project gets no rock index unless it has one: the
 	// lock would pin the digest of a rock packed anew from every local build.
 	assert.Equal(t, []sdktest.Index{{
 		Dir: registry, Options: sdk.IndexOptions{IfIndexed: true},
 	}}, rocks.Indexed())
-	assert.Equal(t, []string{"wasm 0.1.0 " + RegistryDir}, declared)
+	assert.Equal(t, []string{"wasm 0.2.0 " + RegistryDir}, declared)
 	assert.Equal(t, RegistryDir, report.Registry)
 	assert.True(t, report.Declared)
 	assert.True(t, envWritten)
@@ -306,7 +306,7 @@ func TestReleasePlatforms(t *testing.T) {
 	require.ErrorIs(t, err, ErrUnsupportedPlatform)
 
 	assert.Equal(t,
-		"https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.1.0/"+
-			"tarantool-wasm-0.1.0-linux-x86_64.so",
+		"https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.2.0/"+
+			"tarantool-wasm-0.2.0-linux-x86_64.so",
 		release.AssetURL(linux.Asset))
 }

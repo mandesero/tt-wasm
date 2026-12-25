@@ -35,7 +35,7 @@ func testProject(t *testing.T) string {
 func declaring(registry string) sdk.Manifest {
 	return sdk.Manifest{
 		Dependencies: map[string]sdk.ManifestDependency{
-			"wasm": {Version: "0.1.0", Registry: registry, Path: ""},
+			"wasm": {Version: "0.2.0", Registry: registry, Path: ""},
 		},
 		DevDependencies: nil,
 		Components: map[string]sdk.ManifestComponent{
@@ -61,33 +61,33 @@ func TestPrepareDeclaresTheRock(t *testing.T) {
 
 	project := testProject(t)
 	services := sdktest.New(t, sdktest.WithRoot(project), withTarantool(),
-		sdktest.WithMoves(sdk.DependencyMove{Name: "wasm", From: "", To: "0.1.0-1"}))
+		sdktest.WithMoves(sdk.DependencyMove{Name: "wasm", From: "", To: "0.2.0-1"}))
 
 	got := services.RunModule(wasm.New, "wasm", "prepare",
 		"--registry", "mirror")
 	require.NoError(t, got.Err)
 
 	assert.Equal(t, []sdk.Dependency{{
-		Name: "wasm", Constraint: "0.1.0", Registry: defaultRockServer, Dev: false,
+		Name: "wasm", Constraint: "0.2.0", Registry: defaultRockServer, Dev: false,
 		Registries: []string{"mirror"},
 	}}, services.AddedDependencies())
 	assert.Equal(t, 1, services.PreparedEnvironments())
-	assert.Regexp(t, `^  wasm 0\.1\.0-1\n`+
-		`prepared for tarantool-wasm 0\.1\.0 \([a-z]+-[a-z0-9_]+\)\n`+
+	assert.Regexp(t, `^  wasm 0\.2\.0-1\n`+
+		`prepared for tarantool-wasm 0\.2\.0 \([a-z]+-[a-z0-9_]+\)\n`+
 		`  rock:       from `+defaultRockServer+`\n$`, got.Stdout)
-	assert.Equal(t, "declared wasm 0.1.0 from "+defaultRockServer+"\n", got.Stderr)
+	assert.Equal(t, "declared wasm 0.2.0 from "+defaultRockServer+"\n", got.Stderr)
 
 	// A declaration already there is left as it is, and the lock is
 	// resolved against it.
 	again := sdktest.New(t, sdktest.WithRoot(project), withTarantool(),
 		sdktest.WithManifest(declaring(".tarantool/registry")),
-		sdktest.WithMoves(sdk.DependencyMove{Name: "wasm", From: "", To: "0.1.0-1"}))
+		sdktest.WithMoves(sdk.DependencyMove{Name: "wasm", From: "", To: "0.2.0-1"}))
 
 	got = again.RunModule(wasm.New, "wasm", "prepare", "--registry", "mirror")
 	require.NoError(t, got.Err)
 	assert.Equal(t, "wasm is already declared in app.manifest.toml; left as it is\n",
 		got.Stderr)
-	assert.Regexp(t, `^  wasm 0\.1\.0-1\nprepared for tarantool-wasm 0\.1\.0 `, got.Stdout)
+	assert.Regexp(t, `^  wasm 0\.2\.0-1\nprepared for tarantool-wasm 0\.2\.0 `, got.Stdout)
 	assert.Empty(t, again.AddedDependencies())
 	assert.Equal(t, []sdk.ResolveOptions{{Registries: []string{"mirror"}}}, again.Resolves())
 
@@ -99,7 +99,7 @@ func TestPrepareDeclaresTheRock(t *testing.T) {
 func TestPrepareSwitchesTheRuntimeRegistry(t *testing.T) {
 	t.Parallel()
 
-	const constraint = ">= 0.1.0, < 0.2.0"
+	const constraint = ">= 0.2.0, < 0.3.0"
 
 	manifest := declaring(defaultRockServer)
 
@@ -112,7 +112,7 @@ func TestPrepareSwitchesTheRuntimeRegistry(t *testing.T) {
 		sdktest.WithLock(sdk.LockFile{
 			Fresh: true, DefaultProduct: "default",
 			Products: map[string]map[string]sdk.LockedRock{
-				"default": {"wasm": {Version: "0.1.0-1"}},
+				"default": {"wasm": {Version: "0.2.0-1"}},
 			},
 		}))
 
@@ -152,7 +152,7 @@ func TestPrepareFromIndexesTheRegistry(t *testing.T) {
 	}}, services.Indexed())
 	require.Len(t, services.AddedDependencies(), 1)
 	assert.Equal(t, ".tarantool/registry", services.AddedDependencies()[0].Registry)
-	assert.Contains(t, got.Stdout, "  rock:       .tarantool/registry/wasm-0.1.0-1.")
+	assert.Contains(t, got.Stdout, "  rock:       .tarantool/registry/wasm-0.2.0-1.")
 }
 
 // TestPrepareFailsToDeclare checks that prepare fails at the declaration of
@@ -195,7 +195,7 @@ func TestNewUsesThePythonHTTPTemplate(t *testing.T) {
 		sdktest.WithLock(sdk.LockFile{
 			Fresh: true, DefaultProduct: "default",
 			Products: map[string]map[string]sdk.LockedRock{
-				"default": {"wasm": {Version: "0.1.0-1"}},
+				"default": {"wasm": {Version: "0.2.0-1"}},
 			},
 		}))
 
@@ -209,6 +209,7 @@ func TestNewUsesThePythonHTTPTemplate(t *testing.T) {
 	wit, err := os.ReadFile(filepath.Join(dir, "wit", "app.wit"))
 	require.NoError(t, err)
 	assert.Contains(t, string(wit), "world notes {")
+	assert.Contains(t, string(wit), "include tarantool:tarantool/guest@0.3.0;")
 	assert.Contains(t, string(wit), "export wasi:cli/run@0.2.12;")
 
 	result := services.AddedComponents()
@@ -231,7 +232,7 @@ func TestStatus(t *testing.T) {
 
 	got := services.RunModule(wasm.New, "wasm", "status")
 	require.NoError(t, got.Err)
-	assert.Equal(t, "wasm:       0.1.0 from https://rocks.example.test/\n"+
+	assert.Equal(t, "wasm:       0.2.0 from https://rocks.example.test/\n"+
 		"ready\n", got.Stdout)
 
 	none := sdktest.New(t, sdktest.WithRoot(project), sdktest.WithNoManifest())
@@ -314,7 +315,7 @@ func TestRockFrom(t *testing.T) {
 
 	assert.Equal(t, []sdktest.Index{{Dir: out, Options: sdk.IndexOptions{IfIndexed: false}}},
 		services.Indexed())
-	assert.Equal(t, filepath.Join(out, "wasm-0.1.0-1.macosx-aarch64.rock")+"\n"+
+	assert.Equal(t, filepath.Join(out, "wasm-0.2.0-1.macosx-aarch64.rock")+"\n"+
 		filepath.Join(out, "manifest")+"\n"+
 		filepath.Join(out, "tt-rocks-index.json")+"\n", got.Stdout)
 	assert.Equal(t, "packing "+build+" as the rock of macosx-aarch64\n", got.Stderr)
