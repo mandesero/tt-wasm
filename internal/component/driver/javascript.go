@@ -26,9 +26,9 @@ const (
 	jsSDK                  = "twr-js-sdk"
 	jsMinimumNode          = 24
 	jsWorldOption          = "--world-name"
-	jsJcoVersion           = "1.37.0"
-	jsComponentizerVersion = "0.23.0"
-	jsShimVersion          = "0.17.8"
+	jsJcoVersion           = "1.44.0"
+	jsComponentizerVersion = "0.25.1"
+	jsShimVersion          = "0.29.0"
 )
 
 var (
@@ -334,7 +334,8 @@ func buildJS(ctx context.Context, run executor, req Request) error {
 	args := slices.Concat(options, req.Args)
 
 	if !slices.ContainsFunc(req.Args, jsSelectsFeatures) {
-		args = append(args, "--disable", "clocks", "http", "random", "fetch-event")
+		// The node:net adapter schedules callbacks with setTimeout.
+		args = append(args, "--disable", "http", "random", "fetch-event")
 	}
 
 	// ComponentizeJS passes its temporary initializer path to Wizer as
