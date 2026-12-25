@@ -50,7 +50,7 @@ $ go test ./...
 $ tt binary build tt
 ```
 
-The development workspace replaces the SDK's placeholder versions. For a
+The development workspace uses the SDK from the local tt checkout. For a
 release, require the `sdk`, `sdk/build`, `sdk/connect` and `sdk/fetch`
 modules at the same published `github.com/tarantool/tt` commit. See the
 [SDK versioning guide](https://github.com/tarantool/tt/blob/v3/sdk/README.md#versioning).
