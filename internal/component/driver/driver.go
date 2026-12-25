@@ -242,7 +242,7 @@ func checkTools(ctx context.Context, tools ...toolVersion) error {
 }
 
 func checkPython(ctx context.Context) error {
-	issues := checkTools(ctx, toolVersion{name: componentize, version: "0.25.1", args: nil},
+	issues := checkTools(ctx, toolVersion{name: componentize, version: "0.26.0", args: nil},
 		toolVersion{name: python, version: "3.10.0", args: nil})
 
 	_, err := checkOutput(ctx, python, "-m", "pip", versionOption)

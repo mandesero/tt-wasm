@@ -17,6 +17,7 @@ func TestValidateArgs(t *testing.T) {
 		}{
 			{operation: Bind, arg: "--world=other"},
 			{operation: Bind, arg: "-dother.wit"},
+			{operation: Bind, arg: "--bindings-module=other"},
 			{operation: Build, arg: "--output=other.wasm"},
 			{operation: Build, arg: "-oother.wasm"},
 			{operation: Build, arg: "-qoother.wasm"},

@@ -24,10 +24,6 @@ const (
 
 	// PythonPackagesDir is the package directory in a prepared dependency cache.
 	PythonPackagesDir = dependenciesDir + "/" + sitePackagesDir
-
-	// Python/Tarantool 0.1.0 corrects a socket-errno mapping in the
-	// pinned componentize-py after stripping the component.
-	pythonSocketPatch = "twr_python_sdk/_guest/patch_wasi_socket_errors.py"
 )
 
 var (
@@ -96,10 +92,6 @@ func buildPython(ctx context.Context, run executor, req Request) error {
 	output := filepath.Join(req.Work, OutputFile)
 
 	err = run.command(ctx, wasmTools, "strip", "--all", out, "-o", output)
-	if err == nil {
-		err = run.command(ctx, python, "-I", "-B", filepath.Join(sdk, pythonSocketPatch), output)
-	}
-
 	if err == nil {
 		err = validateComponent(ctx, run, output)
 	}

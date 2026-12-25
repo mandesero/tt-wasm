@@ -90,7 +90,7 @@ func pythonDriver() languageDriver {
 			}
 		},
 		managed: func(string) []string {
-			return []string{"--wit-path", worldOption, "--world-module", "--python-path",
+			return []string{"--wit-path", worldOption, "--bindings-module", "--python-path",
 				"--module-worlds", "--intersect-world", outputOption, "--stub-wasi",
 				"-d", "-w", "-p", "-m", "-i", "-o", "-s"}
 		},

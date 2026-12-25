@@ -22,11 +22,11 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$work/cache/sdk"
 
-sdk_sha=7fed52ae5edb6309e5a45e2eacc185d9437752f423076f482f307cb6f779850e
+sdk_sha=774368fa9caeca161d745bde04913fbe8b2ebafa3e8e2b4585955cd1c8f76ecc
 sdk_archive=${TT_WASM_CONTAINER_SDK_ARCHIVE:-$work/sdk.tar.gz}
 if [ -z "${TT_WASM_CONTAINER_SDK_ARCHIVE:-}" ]; then
     curl -fsSL --retry 4 \
-        https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.1.0/tarantool-wasm-0.1.0-sdk.tar.gz \
+        https://github.com/tarantool/tarantool-wasm-rs/releases/download/v0.2.0/tarantool-wasm-0.2.0-sdk.tar.gz \
         -o "$sdk_archive"
 fi
 printf '%s  %s\n' "$sdk_sha" "$sdk_archive" | sha256sum --check

@@ -68,27 +68,27 @@ const ReleasesEnv = "TT_WASM_RELEASES"
 //
 //nolint:gochecknoglobals // A table of constants: Go has no constant structs.
 var releases = map[string]Release{
-	"0.1.0": {
-		Version:      "0.1.0",
+	"0.2.0": {
+		Version:      "0.2.0",
 		RockRevision: 1,
-		SDKAsset:     "tarantool-wasm-0.1.0-sdk.tar.gz",
-		SDKMD5:       "f986e42dd8d430110c06e9fb2963209b",
-		SDKSHA256:    "7fed52ae5edb6309e5a45e2eacc185d9437752f423076f482f307cb6f779850e",
+		SDKAsset:     "tarantool-wasm-0.2.0-sdk.tar.gz",
+		SDKMD5:       "c753175f055e4e51dde22f0db7f1a6fb",
+		SDKSHA256:    "774368fa9caeca161d745bde04913fbe8b2ebafa3e8e2b4585955cd1c8f76ecc",
 		BaseURL:      "",
 		Platforms: []Platform{
 			{
 				GOOS:     "linux",
 				GOARCH:   "amd64",
-				Asset:    "tarantool-wasm-0.1.0-linux-x86_64.so",
-				SHA256:   "65866215ce6424389381644ef65adc3906f896d46a03843f213baf16df758585",
+				Asset:    "tarantool-wasm-0.2.0-linux-x86_64.so",
+				SHA256:   "92d673abf706ed0efeb1c06090c18e97913de227e731c9cf0adb0209b438b77d",
 				RockArch: "linux-x86_64",
 				Module:   "wasm.so",
 			},
 			{
 				GOOS:     "darwin",
 				GOARCH:   "arm64",
-				Asset:    "tarantool-wasm-0.1.0-macos-arm64.dylib",
-				SHA256:   "bf2960db7dfe3535f7b6facecd2b33c4dbd9479f90b691e1b964a2499ef5a38d",
+				Asset:    "tarantool-wasm-0.2.0-macos-arm64.dylib",
+				SHA256:   "2c6bde1acd2c952a43c539da97bb958ede27711ab8a2badf5445bc6d15f4fcc6",
 				RockArch: "macosx-aarch64",
 				Module:   "wasm.dylib",
 			},
@@ -97,7 +97,7 @@ var releases = map[string]Release{
 }
 
 // DefaultVersion is the release a project is prepared for when none is named.
-const DefaultVersion = "0.1.0"
+const DefaultVersion = "0.2.0"
 
 // knownReleases returns the releases tt knows: its own, or those of the file
 // ReleasesEnv names.
